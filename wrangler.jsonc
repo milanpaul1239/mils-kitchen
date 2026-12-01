@@ -1,3 +1,4 @@
+
 {
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "mils-kitchen",
@@ -11,7 +12,7 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "mils-kitchen-db",
+      "database_name": "mils-kitchen-db"
     "database_id": dfa2c906-bbd5-4e21-93f0-70be12f06b51
     }
   ]
