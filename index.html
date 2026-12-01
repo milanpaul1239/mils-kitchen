@@ -1,1 +1,495 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mil's Kitchen | Order Online</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #101010;
+  color: #fff;
+}
+
+header {
+  background: #080808;
+  padding: 22px 18px;
+  text-align: center;
+  border-bottom: 1px solid #b99b61;
+}
+
+.logo {
+  font-family: Georgia, serif;
+  font-size: 34px;
+  color: #d6b878;
+  letter-spacing: 2px;
+}
+
+header p {
+  color: #aaa;
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  padding: 15px;
+  background: #171717;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.hero {
+  text-align: center;
+  padding: 75px 20px;
+  background: linear-gradient(#0009,#000c),
+  radial-gradient(circle at center,#51432d,#101010 70%);
+}
+
+.hero h1 {
+  font-family: Georgia, serif;
+  font-size: 38px;
+  color: #e2c58b;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: #ddd;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.gold-btn {
+  display: inline-block;
+  background: #c5a66c;
+  color: #111;
+  padding: 14px 25px;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+section {
+  padding: 45px 18px;
+}
+
+.section-title {
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: 29px;
+  color: #d6b878;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #999;
+  margin-bottom: 30px;
+  font-size: 14px;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 18px;
+  max-width: 950px;
+  margin: auto;
+}
+
+.food-card {
+  background: #1c1c1c;
+  border: 1px solid #39332a;
+  border-radius: 8px;
+  padding: 22px;
+}
+
+.food-icon {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.food-card h3 {
+  font-family: Georgia, serif;
+  margin-bottom: 10px;
+  color: #e2c58b;
+}
+
+.food-card p {
+  color: #aaa;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+.price {
+  color: #e2c58b;
+  font-size: 19px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.add-btn {
+  background: #c5a66c;
+  color: #111;
+  border: none;
+  width: 100%;
+  padding: 12px;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.add-btn:active {
+  opacity: .7;
+}
+
+#cart {
+  background: #1a1a1a;
+  max-width: 650px;
+  margin: 0 auto;
+  border: 1px solid #655438;
+  border-radius: 8px;
+  padding: 22px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid #333;
+}
+
+.remove-btn {
+  background: transparent;
+  color: #d6b878;
+  border: none;
+  padding: 5px;
+  cursor: pointer;
+}
+
+.total {
+  text-align: right;
+  color: #e2c58b;
+  font-size: 22px;
+  margin-top: 20px;
+  font-weight: bold;
+}
+
+form {
+  max-width: 650px;
+  margin: 25px auto 0;
+}
+
+form input, form textarea, form select {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  background: #222;
+  border: 1px solid #444;
+  color: white;
+  border-radius: 4px;
+  font-size: 15px;
+}
+
+form label {
+  display: block;
+  margin-top: 15px;
+  color: #d6b878;
+  font-size: 14px;
+}
+
+.delivery-info {
+  background: #1c1c1c;
+  border: 1px solid #66563b;
+  padding: 25px;
+  max-width: 650px;
+  margin: auto;
+  text-align: center;
+  line-height: 1.8;
+  color: #ccc;
+}
+
+.delivery-info strong {
+  color: #e2c58b;
+}
+
+footer {
+  background: #080808;
+  padding: 30px 15px;
+  text-align: center;
+  color: #999;
+  line-height: 2;
+  border-top: 1px solid #655438;
+}
+
+footer strong {
+  color: #d6b878;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">MIL'S KITCHEN</div>
+  <p>MADE WITH PASSION. SERVED WITH LOVE.</p>
+</header>
+
+<nav>
+  <a href="#home">HOME</a>
+  <a href="#menu">MENU</a>
+  <a href="#delivery">DELIVERY</a>
+  <a href="#order">ORDER</a>
+</nav>
+
+<div class="hero" id="home">
+  <h1>Good Food. Gooodehh Taste.</h1>
+  <p>
+    Freshly prepared meals, delicious flavours
+    and homemade goodness.<br>
+    Your next favourite meal is just a few clicks away.
+  </p>
+  <a href="#menu" class="gold-btn">EXPLORE OUR MENU</a>
+</div>
+
+<section id="menu">
+  <h2 class="section-title">Our Menu</h2>
+  <p class="subtitle">Choose your favourites and add them to your cart.</p>
+
+  <div class="menu">
+
+    <div class="food-card">
+      <div class="food-icon">🍗</div>
+      <h3>10 Wings</h3>
+      <p>10 delicious wings with your choice of flavour and fries or baked mac and cheese.</p>
+      <div class="price">TT$70</div>
+      <button class="add-btn" onclick="addItem('10 Wings',70)">
+        ADD TO CART
+      </button>
+    </div>
+
+    <div class="food-card">
+      <div class="food-icon">🍝</div>
+      <h3>Chicken Alfredo</h3>
+      <p>Creamy Alfredo pasta with seasoned chicken.</p>
+      <div class="price">TT$65</div>
+      <button class="add-btn" onclick="addItem('Chicken Alfredo',65)">
+        ADD TO CART
+      </button>
+    </div>
+
+    <div class="food-card">
+      <div class="food-icon">🍤</div>
+      <h3>Shrimp Alfredo</h3>
+      <p>Creamy pasta topped with delicious seasoned shrimp.</p>
+      <div class="price">TT$75</div>
+      <button class="add-btn" onclick="addItem('Shrimp Alfredo',75)">
+        ADD TO CART
+      </button>
+    </div>
+
+    <div class="food-card">
+      <div class="food-icon">🥩</div>
+      <h3>Steak & Fries</h3>
+      <p>Seasoned steak served with delicious fries.</p>
+      <div class="price">TT$80</div>
+      <button class="add-btn" onclick="addItem('Steak & Fries',80)">
+        ADD TO CART
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Your Shopping Cart</h2>
+  <p class="subtitle">Review your order before checkout.</p>
+
+  <div id="cart">
+    <div id="cart-items">Your cart is empty.</div>
+    <div class="total" id="total">Total: TT$0</div>
+  </div>
+</section>
+
+<section id="delivery">
+  <h2 class="section-title">Delivery Information</h2>
+  <p class="subtitle">We bring the goodness to you.</p>
+
+  <div class="delivery-info">
+    <p><strong>WEST TRINIDAD</strong></p>
+    <p>Enjoy FREE delivery throughout the West.</p>
+    <br>
+    <p><strong>PORT OF SPAIN, TOWN & OTHER AREAS</strong></p>
+    <p>Delivery charges apply depending on your location.</p>
+    <br>
+    <p>Contact us on WhatsApp to confirm your delivery fee.</p>
+  </div>
+</section>
+
+<section id="order">
+  <h2 class="section-title">Checkout</h2>
+  <p class="subtitle">Complete your details to place your order.</p>
+
+  <form id="order-form">
+
+    <label>Full Name</label>
+    <input type="text" id="customer" placeholder="Your full name" required>
+
+    <label>WhatsApp Number</label>
+    <input type="tel" id="phone" placeholder="Your contact number" required>
+
+    <label>Delivery Address</label>
+    <textarea id="address" placeholder="Enter your full delivery address" required></textarea>
+
+    <label>Delivery Area</label>
+    <select id="area" required>
+      <option value="">Select your area</option>
+      <option value="West Trinidad - Free Delivery">West Trinidad - Free Delivery</option>
+      <option value="Port of Spain / Town - Fee to confirm">Port of Spain / Town - Fee to confirm</option>
+      <option value="Other Area - Fee to confirm">Other Area - Fee to confirm</option>
+    </select>
+
+    <label>Special Instructions</label>
+    <textarea id="notes" placeholder="Any special requests?"></textarea>
+
+    <button type="submit" class="gold-btn" style="width:100%;margin-top:15px;">
+      PLACE ORDER ON WHATSAPP
+    </button>
+
+  </form>
+</section>
+
+<footer>
+  <strong>MIL'S KITCHEN</strong>
+  <p>Made with passion. Served with love.</p>
+  <p>WhatsApp: 868-467-7240</p>
+  <p>© 2026 Mil's Kitchen. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+let cart = [];
+
+function addItem(name, price) {
+  const existing = cart.find(item => item.name === name);
+
+  if (existing) {
+    existing.quantity++;
+  } else {
+    cart.push({
+      name: name,
+      price: price,
+      quantity: 1
+    });
+  }
+
+  updateCart();
+  alert(name + " added to your cart!");
+}
+
+function removeItem(name) {
+  cart = cart.filter(item => item.name !== name);
+  updateCart();
+}
+
+function updateCart() {
+  const container = document.getElementById("cart-items");
+  const totalDisplay = document.getElementById("total");
+
+  if (cart.length === 0) {
+    container.innerHTML = "Your cart is empty.";
+  } else {
+    container.innerHTML = cart.map(item => `
+      <div class="cart-item">
+        <div>
+          ${item.name}<br>
+          <small>TT$${item.price} × ${item.quantity}</small>
+        </div>
+        <div>
+          TT$${item.price * item.quantity}
+          <button class="remove-btn"
+            onclick="removeItem('${item.name}')">Remove</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  const total = cart.reduce(
+    (sum, item) => sum + item.price * item.quantity, 0
+  );
+
+  totalDisplay.innerText = "Total: TT$" + total;
+}
+
+document.getElementById("order-form").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  if (cart.length === 0) {
+    alert("Please add items to your cart first.");
+    return;
+  }
+
+  const name = document.getElementById("customer").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const address = document.getElementById("address").value.trim();
+  const area = document.getElementById("area").value;
+  const notes = document.getElementById("notes").value.trim();
+
+  const total = cart.reduce(
+    (sum, item) => sum + item.price * item.quantity, 0
+  );
+
+  let message = "HELLO MIL'S KITCHEN! I WOULD LIKE TO PLACE AN ORDER.\n\n";
+
+  message += "CUSTOMER DETAILS\n";
+  message += "Name: " + name + "\n";
+  message += "Phone: " + phone + "\n";
+  message += "Address: " + address + "\n";
+  message += "Area: " + area + "\n\n";
+
+  message += "MY ORDER\n";
+
+  cart.forEach(item => {
+    message += item.name + " x" + item.quantity +
+      " - TT$" + (item.price * item.quantity) + "\n";
+  });
+
+  message += "\nFood Total: TT$" + total;
+  message += "\nDelivery Fee: To be confirmed if applicable";
+  message += "\n\nSpecial Instructions: " + (notes || "None");
+  message += "\n\nPlease confirm my order. Thank you!";
+
+  const whatsappNumber = "18684677240";
+
+  const whatsappURL = "https://wa.me/" + whatsappNumber +
+    "?text=" + encodeURIComponent(message);
+
+  window.open(whatsappURL, "_blank");
+});
+
+</script>
+
+</body>
+</html>
